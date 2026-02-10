@@ -1,0 +1,13 @@
+timestamp,index,action,model,temperature,system_prompt,user_prompt,response
+2026-02-10T19:58:03.224133,llm_001,generate,gpt-4,0.7,"You are a helpful assistant",Hello,"Simulated response for llm_001 using gpt-4: Answer to 'Hello'"
+2026-02-10T20:03:30.773789,llm_001,gpt-4,Hello,Simulated response for llm_001 using gpt-4: Answer to 'Hello'
+2026-02-10T20:04:43.163351,llm_001,gpt-4,Hello,Simulated response for llm_001 using gpt-4: Answer to 'Hello'
+2026-02-10T20:12:03.143569,llm_001,gpt-4,Hello,Simulated response for llm_001 using gpt-4: Answer to 'Hello'
+2026-02-10T20:15:02.957501,llm_001,gpt-4,Hello,Simulated response for llm_001 using gpt-4: Answer to 'Hello'
+2026-02-10T20:19:50.683233,llm_001,gpt-4,Hello,Simulated response for llm_001 using gpt-4: Answer to 'Hello'
+2026-02-10T20:25:06.932164,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
