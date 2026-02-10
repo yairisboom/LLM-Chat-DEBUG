@@ -71,3 +71,11 @@ streamlit run app.py
 3. Validate
 4. Save
 5. UI editing + Generate stub
+
+## רוצה להבין את המושגים לפני כתיבת קוד?
+
+פתח את הקובץ:
+
+- `PROJECT_GLOSSARY_HE.md`
+
+שם יש הסבר קצר וברור על: `index`, `model`, `temperature`, `context_window`, `system_prompt`, `user_prompt`, `tools`, `ai_answer`.
