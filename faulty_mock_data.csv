@@ -1,0 +1,9 @@
+id,name,email,age,signup_date,total_spent,is_active
+1,John Doe,john@example.com,29,2024-01-15,120.50,true
+2,Jane Smith,janesmith.com,thirty,2024-13-01,89.99,yes
+3,Bob Lee,bob@sample,45,2023-11-22,-40.00,false
+4,Alice Green,alice@green.com,,2022-05-10,200.00,
+5,"Mike, Brown",mike@brown.com,38,not_a_date,150.0.0,true
+6,Sara Cohen,sara@cohen.com,27,2021-09-30,75.25,false,EXTRA_FIELD
+7,Noam Levi,noam@levi.com,31,2024-02-29,60.00,true
+8,Rina Katz,rina@katz.com,-5,2020-07-18,30.00,false
