@@ -5,7 +5,7 @@ Main UI for the LLM Chat DEBUG project.
 
 import streamlit as st
 import pandas as pd
-from data_layer import load_csv, ensure_schema, validate, save_csv, EDITABLE_COLUMNS, READONLY_COLUMNS
+from data_layer import load_csv, ensure_schema, validate, save_csv, EDITABLE_COLUMNS
 from ai_sync import call_llm_stub, log_call
 
 
@@ -172,28 +172,29 @@ if not df.empty:
 		for err in st.session_state.errors:
 			st.write(f"  • {err}")
 
-		# --- Logs View ---
-		st.write("### AI Call Logs")
-		try:
-			logs_df = pd.read_csv("logs.csv")
-			if not logs_df.empty:
-				# show last 10 entries
-				st.write(f"Showing last {min(10, len(logs_df))} log entries")
-				st.dataframe(logs_df.tail(10))
-				st.download_button("⬇️ Download logs.csv", data=open("logs.csv","rb"), file_name="logs.csv")
-				# Add quick per-row log viewer: choose index to inspect
-				idxs = logs_df['index'].unique().tolist()
-				selected_idx = st.selectbox("Inspect logs for index:", options=["(none)"] + idxs, key="log_index_select")
-				if selected_idx and selected_idx != "(none)":
-					selected_logs = logs_df[logs_df['index'] == selected_idx]
-					st.write(f"Showing {len(selected_logs)} log(s) for {selected_idx}")
-					st.dataframe(selected_logs)
-			else:
-				st.info("No logs recorded yet.")
-		except FileNotFoundError:
-			st.info("No logs file found.")
-		except Exception as e:
-			st.error(f"Error reading logs: {e}")
+	# --- Logs View ---
+	st.write("### AI Call Logs")
+	try:
+		logs_df = pd.read_csv("logs.csv")
+		if not logs_df.empty:
+			# show last 10 entries
+			st.write(f"Showing last {min(10, len(logs_df))} log entries")
+			st.dataframe(logs_df.tail(10))
+			with open("logs.csv", "rb") as logs_file:
+				st.download_button("⬇️ Download logs.csv", data=logs_file, file_name="logs.csv")
+			# Add quick per-row log viewer: choose index to inspect
+			idxs = logs_df["index"].unique().tolist()
+			selected_idx = st.selectbox("Inspect logs for index:", options=["(none)"] + idxs, key="log_index_select")
+			if selected_idx and selected_idx != "(none)":
+				selected_logs = logs_df[logs_df["index"] == selected_idx]
+				st.write(f"Showing {len(selected_logs)} log(s) for {selected_idx}")
+				st.dataframe(selected_logs)
+		else:
+			st.info("No logs recorded yet.")
+	except FileNotFoundError:
+		st.info("No logs file found.")
+	except Exception as e:
+		st.error(f"Error reading logs: {e}")
 else:
 	st.info("No data loaded. Upload or create a CSV file.")
 	if st.button("📝 Create Sample Data"):
