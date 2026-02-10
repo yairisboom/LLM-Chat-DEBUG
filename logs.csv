@@ -11,3 +11,45 @@ Temperature: 0.7
 System Prompt: You are a helpful assistant
 User Prompt: Hello
 "
+2026-02-10T21:25:37.641907,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:37.641020
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
+2026-02-10T21:25:39.344199,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:39.343340
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
+2026-02-10T21:25:39.828974,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:39.828430
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
+2026-02-10T21:25:40.465375,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:40.462893
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
+2026-02-10T21:25:40.605569,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:40.605187
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"
+2026-02-10T21:25:40.802269,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Timestamp: 2026-02-10T21:25:40.801969
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"

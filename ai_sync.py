@@ -12,7 +12,7 @@ def call_llm_stub(row: Dict[str, Any]) -> str:
     idx = row.get("index", "<no-id>")
     user_prompt = row.get("user_prompt", "")
     model = row.get("model", "model")
-    return f"[STUB RESPONSE]\nModel: {model}\nTemperature: {row.get('temperature', '')}\nSystem Prompt: {row.get('system_prompt', '')}\nUser Prompt: {user_prompt}\n"
+    return f"[STUB RESPONSE]\nTime Generated: {datetime.utcnow().isoformat()}\nModel: {model}\nTemperature: {row.get('temperature', '')}\nSystem Prompt: {row.get('system_prompt', '')}\nUser Prompt: {user_prompt}\n"
 
 
 def log_call(row: Dict[str, Any], response: str, path: str = "logs.csv", action: str = "generate") -> None:
