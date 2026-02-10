@@ -1,0 +1,3 @@
+index,model,temperature,context_window,system_prompt,user_prompt,tools,ai_answer
+llm_001,gpt-4,0.7,8000,"You are a helpful assistant","Hello","web_search",""
+llm_002,claude-3,0.5,100000,"You are an AI assistant","What is AI?","code_execution",""
