@@ -53,3 +53,10 @@ Temperature: 0.7
 System Prompt: You are a helpful assistant
 User Prompt: Hello
 "
+2026-02-10T21:49:27.039084,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+Time Generated: 2026-02-10T21:49:27.038842
+Model: gpt-4
+Temperature: 0.7
+System Prompt: You are a helpful assistant
+User Prompt: Hello
+"

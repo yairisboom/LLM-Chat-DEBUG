@@ -5,7 +5,7 @@ Main UI for the LLM Chat DEBUG project.
 
 import streamlit as st
 import pandas as pd
-from data_layer import load_csv, ensure_schema, validate, save_csv, EDITABLE_COLUMNS
+from data_layer import load_csv, ensure_schema, validate, save_csv, get_editable_columns, add_row, remove_row
 from ai_sync import call_llm_stub, log_call
 
 
@@ -56,6 +56,11 @@ if st.sidebar.button("🔄 Reset to data.csv"):
 		st.sidebar.error("data.csv not found!")
 	st.rerun()
 
+
+
+
+
+
 # --- Display Current Data ---
 st.header("Data Table")
 
@@ -71,130 +76,156 @@ if not df.empty:
 		st.dataframe(df, use_container_width=True)
     
 	with col2:
-		pass
+		st.write("**Actions**")
+		if st.button("➕ Add Row", key="add_row_btn"):
+			st.session_state.df = add_row(st.session_state.df)
+			df = st.session_state.df
+			st.success("✓ New row added!")
+			st.rerun()
     
 	# --- Edit Section ---
-	st.write("### Edit Row")
-	if len(df) > 0:
-		row_idx = st.selectbox("Select row to edit:", range(len(df)), key="edit_row_select")
-        
-		st.write(f"**Editing Row {row_idx}**")
-        
-		# Create input fields for editable columns
-		edited_row = df.iloc[row_idx].copy()
-        
-		for col in EDITABLE_COLUMNS:
-			new_val = st.text_input(
-				f"{col}:", 
-				value=str(edited_row.get(col, "")),
-				key=f"edit_{col}_{row_idx}"
-			)
-			edited_row[col] = new_val
-        
-		# Update row in session state
-		if st.button("✓ Update Row", key=f"update_btn_{row_idx}"):
-			st.session_state.df.iloc[row_idx] = edited_row
-			st.success(f"Row {row_idx} updated!")
-			st.rerun()
-    
-	# --- Validation & Save ---
-	st.write("### Save & Validate")
-    
-	if st.button("🔍 Validate Data"):
-		st.session_state.errors = validate(st.session_state.df)
-		if st.session_state.errors:
-			st.error(f"Found {len(st.session_state.errors)} validation error(s):")
-			for err in st.session_state.errors:
-				st.write(f"  • {err}")
-		else:
-			st.success("✓ All data is valid!")
-    
-	if st.button("💾 Save CSV"):
-		errors = validate(st.session_state.df)
-		if errors:
-			st.error("Cannot save: validation errors exist. Fix them first.")
-			for err in errors:
-				st.write(f"  • {err}")
-		else:
-			save_csv(st.session_state.df, "data.csv")
-			# Log the save action (optional)
-			try:
-				log_call({"index": "", "model": "", "temperature": "", "system_prompt": "", "user_prompt": ""}, "saved data.csv", "logs.csv", action="save")
-			except Exception:
-				pass
-			st.success("✓ CSV saved successfully!")
-    
+	with st.expander("✏️ Edit Row", expanded=True):
+		if len(df) > 0:
+			row_idx = st.selectbox("Select row to edit:", range(len(df)), key="edit_row_select")
+			
+			st.write(f"**Editing Row {row_idx}**")
+			
+			# Create input fields for editable columns
+			edited_row = df.iloc[row_idx].copy()
+			editable_cols = get_editable_columns(df)
+			
+			# Display Index and AI Answer (read-only)
+			col_ro1, col_ro2 = st.columns(2)
+			with col_ro1:
+				st.text_input("Index (read-only):", value=str(edited_row.get("index", "")), disabled=True, key=f"ro_index_{row_idx}")
+			with col_ro2:
+				st.text_area("AI Answer (read-only):", value=str(edited_row.get("ai_answer", "")), disabled=True, height=80, key=f"ro_ai_answer_{row_idx}")
+			
+			# Editable fields
+			for col in editable_cols:
+				new_val = st.text_input(
+					f"{col}:", 
+					value=str(edited_row.get(col, "")),
+					key=f"edit_{col}_{row_idx}"
+				)
+				edited_row[col] = new_val
+			
+			# Update and Delete buttons
+			update_col, delete_col = st.columns(2)
+			with update_col:
+				if st.button("✓ Update Row", key=f"update_btn_{row_idx}"):
+					st.session_state.df.iloc[row_idx] = edited_row
+					st.success(f"Row {row_idx} updated!")
+					st.rerun()
+			
+			with delete_col:
+				if st.button("🗑️ Delete Row", key=f"delete_btn_{row_idx}"):
+					st.session_state.df = remove_row(st.session_state.df, row_idx)
+					st.success(f"Row deleted! All indices updated.")
+					st.rerun()
+	
 	# --- Generate AI Response ---
-	st.write("### Generate AI Response")
-    
-	if len(df) > 0:
-		gen_row_idx = st.selectbox("Select row for generation:", range(len(df)), key="gen_row_select")
-        
-		if st.button("🤖 Generate AI Answer"):
-			row_data = st.session_state.df.iloc[gen_row_idx].to_dict()
-			response = call_llm_stub(row_data)
+	with st.expander("🤖 Generate AI Response"):
+		if len(df) > 0:
+			gen_row_idx = st.selectbox("Select row for generation:", range(len(df)), key="gen_row_select")
+			
+			if st.button("🤖 Generate AI Answer"):
+				row_data = st.session_state.df.iloc[gen_row_idx].to_dict()
+				response = call_llm_stub(row_data)
 
-			# Update ai_answer in the DataFrame
-			st.session_state.df.at[gen_row_idx, "ai_answer"] = response
+				# Update ai_answer in the DataFrame
+				st.session_state.df.at[gen_row_idx, "ai_answer"] = response
 
-			# Log the call (generate action)
-			log_call(row_data, response, "logs.csv", action="generate")
+				# Log the call (generate action)
+				log_call(row_data, response, "logs.csv", action="generate")
 
-			st.success("✓ AI response generated!")
+				st.success("✓ AI response generated!")
 
-			# Display response in a nice expandable section and show related log
-			with st.expander("📝 Generated Response (click to expand)", expanded=True):
-				st.markdown(response)
-				# Show the related logs for this index as a vertical list and last timestamp
-				try:
-					logs_df = pd.read_csv("logs.csv")
-					idx_val = row_data.get("index")
-					matching = logs_df[logs_df["index"] == idx_val]
-					if not matching.empty:
-						# show each entry as a small block
-						for _, r in matching.iterrows():
-							st.markdown(f"- **Model:** {r.get('model','')}  \n  **Temperature:** {r.get('temperature','')}  \n  **System Prompt:** {r.get('system_prompt','')}  \n  **User Prompt:** {r.get('user_prompt','')}  \n  **Response:** {r.get('response','')}  \n  **Generated at:** {r.get('timestamp','')}" )
-						# highlight last timestamp
-						last_ts = matching['timestamp'].iloc[-1]
-						st.write(f"\n**Last generated at:** {last_ts}")
-					else:
-						st.info("No logs found for this row yet.")
-				except FileNotFoundError:
-					st.info("No logs file found.")
-				except Exception as e:
-					st.error(f"Error reading logs: {e}")
+				# Display response in a nice expandable section and show related log
+				with st.expander("📝 Generated Response (click to expand)", expanded=True):
+					st.markdown(response)
+					# Show the related logs for this index as a vertical list and last timestamp
+					try:
+						logs_df = pd.read_csv("logs.csv")
+						idx_val = row_data.get("index")
+						matching = logs_df[logs_df["index"] == idx_val]
+						if not matching.empty:
+							# show each entry as a small block
+							for _, r in matching.iterrows():
+								st.markdown(f"- **Model:** {r.get('model','')}  \n  **Temperature:** {r.get('temperature','')}  \n  **System Prompt:** {r.get('system_prompt','')}  \n  **User Prompt:** {r.get('user_prompt','')}  \n  **Response:** {r.get('response','')}  \n  **Generated at:** {r.get('timestamp','')}" )
+							# highlight last timestamp
+							last_ts = matching['timestamp'].iloc[-1]
+							st.write(f"\n**Last generated at:** {last_ts}")
+						else:
+							st.info("No logs found for this row yet.")
+					except FileNotFoundError:
+						st.info("No logs file found.")
+					except Exception as e:
+						st.error(f"Error reading logs: {e}")
 
-			st.rerun()
-    
+				st.rerun()
+	
 	# --- Display Errors (if any) ---
 	if st.session_state.errors:
-		st.warning("⚠️ Current validation errors:")
-		for err in st.session_state.errors:
-			st.write(f"  • {err}")
+		with st.expander("⚠️ Validation Errors"):
+			for err in st.session_state.errors:
+				st.write(f"  • {err}")
 
 	# --- Logs View ---
-	st.write("### AI Call Logs")
-	try:
-		logs_df = pd.read_csv("logs.csv")
-		if not logs_df.empty:
-			# show last 10 entries
-			st.write(f"Showing last {min(10, len(logs_df))} log entries")
-			st.dataframe(logs_df.tail(10))
-			with open("logs.csv", "rb") as logs_file:
-				st.download_button("⬇️ Download logs.csv", data=logs_file, file_name="logs.csv")
-			# Add quick per-row log viewer: choose index to inspect
-			idxs = logs_df["index"].unique().tolist()
-			selected_idx = st.selectbox("Inspect logs for index:", options=["(none)"] + idxs, key="log_index_select")
-			if selected_idx and selected_idx != "(none)":
-				selected_logs = logs_df[logs_df["index"] == selected_idx]
-				st.write(f"Showing {len(selected_logs)} log(s) for {selected_idx}")
-				st.dataframe(selected_logs)
-		else:
-			st.info("No logs recorded yet.")
-	except FileNotFoundError:
-		st.info("No logs file found.")
-	except Exception as e:
-		st.error(f"Error reading logs: {e}")
+	with st.expander("📋 AI Call Logs"):
+		try:
+			logs_df = pd.read_csv("logs.csv")
+			if not logs_df.empty:
+				# show last 10 entries
+				st.write(f"Showing last {min(10, len(logs_df))} log entries")
+				st.dataframe(logs_df.tail(10))
+				with open("logs.csv", "rb") as logs_file:
+					st.download_button("⬇️ Download logs.csv", data=logs_file, file_name="logs.csv")
+				# Add quick per-row log viewer: choose index to inspect
+				idxs = logs_df["index"].unique().tolist()
+				selected_idx = st.selectbox("Inspect logs for index:", options=["(none)"] + idxs, key="log_index_select")
+				if selected_idx and selected_idx != "(none)":
+					selected_logs = logs_df[logs_df["index"] == selected_idx]
+					st.write(f"Showing {len(selected_logs)} log(s) for {selected_idx}")
+					st.dataframe(selected_logs)
+			else:
+				st.info("No logs recorded yet.")
+		except FileNotFoundError:
+			st.info("No logs file found.")
+		except Exception as e:
+			st.error(f"Error reading logs: {e}")
+	
+	# --- Validation & Save (at the end) ---
+	st.divider()
+	with st.expander("💾 Save & Validate", expanded=False):
+		col_validate, col_save = st.columns(2)
+		
+		with col_validate:
+			if st.button("🔍 Validate Data"):
+				st.session_state.errors = validate(st.session_state.df)
+				if st.session_state.errors:
+					st.error(f"Found {len(st.session_state.errors)} validation error(s):")
+					for err in st.session_state.errors:
+						st.write(f"  • {err}")
+				else:
+					st.success("✓ All data is valid!")
+		
+		with col_save:
+			if st.button("💾 Save CSV"):
+				errors = validate(st.session_state.df)
+				if errors:
+					st.error("Cannot save: validation errors exist. Fix them first.")
+					for err in errors:
+						st.write(f"  • {err}")
+				else:
+					save_csv(st.session_state.df, "data.csv")
+					# Log the save action (optional)
+					try:
+						log_call({"index": "", "model": "", "temperature": "", "system_prompt": "", "user_prompt": ""}, "saved data.csv", "logs.csv", action="save")
+					except Exception:
+						pass
+					st.success("✓ CSV saved successfully!")
+    
 else:
 	st.info("No data loaded. Upload or create a CSV file.")
 	if st.button("📝 Create Sample Data"):

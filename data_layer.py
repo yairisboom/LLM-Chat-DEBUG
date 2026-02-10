@@ -20,6 +20,31 @@ EDITABLE_COLUMNS = ["model", "temperature", "context_window", "system_prompt", "
 READONLY_COLUMNS = ["index", "ai_answer"]
 
 
+def get_editable_columns(df: pd.DataFrame) -> List[str]:
+    """Get list of editable columns, including any custom columns added."""
+    custom_cols = [col for col in df.columns if col not in DEFAULT_COLUMNS and col not in READONLY_COLUMNS]
+    return EDITABLE_COLUMNS + custom_cols
+
+
+
+
+
+def add_row(df: pd.DataFrame) -> pd.DataFrame:
+    """Add a new empty row to the dataframe."""
+    new_row = {col: "" for col in df.columns}
+    new_df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
+    return new_df
+
+
+def remove_row(df: pd.DataFrame, row_idx: int) -> pd.DataFrame:
+    """Remove a row from the dataframe and reset indices."""
+    df = df.drop(row_idx).reset_index(drop=True)
+    # Update the 'index' column to match the new row positions if it exists
+    if "index" in df.columns:
+        df["index"] = df.index.astype(str)
+    return df
+
+
 def load_csv(path: str) -> pd.DataFrame:
     df = pd.read_csv(path)
     return df
