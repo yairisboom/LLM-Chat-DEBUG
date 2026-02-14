@@ -14,10 +14,16 @@ DEFAULT_COLUMNS = [
     "user_prompt",
     "tools",
     "ai_answer",
+    "latency_ms",
+    "prompt_tokens",
+    "completion_tokens",
+    "total_tokens",
+    "provider",
+    "last_error",
 ]
 
 EDITABLE_COLUMNS = ["model", "temperature", "context_window", "system_prompt", "user_prompt", "tools"]
-READONLY_COLUMNS = ["index", "ai_answer"]
+READONLY_COLUMNS = ["index", "ai_answer", "latency_ms", "prompt_tokens", "completion_tokens", "total_tokens", "provider", "last_error"]
 
 
 def get_editable_columns(df: pd.DataFrame) -> List[str]:
@@ -75,6 +81,14 @@ def ensure_schema(df: pd.DataFrame) -> pd.DataFrame:
             df["context_window"] = pd.to_numeric(df["context_window"], errors="coerce").fillna(0).astype(int)
         except Exception:
             df["context_window"] = 0
+
+    # Ensure numeric types for new metrics
+    for col in ["latency_ms", "prompt_tokens", "completion_tokens", "total_tokens"]:
+        if col in df.columns:
+            try:
+                df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0)
+            except Exception:
+                df[col] = 0
 
     return df
 

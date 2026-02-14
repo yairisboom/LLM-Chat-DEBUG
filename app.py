@@ -6,7 +6,7 @@ Main UI for the LLM Chat DEBUG project.
 import streamlit as st
 import pandas as pd
 from data_layer import load_csv, ensure_schema, validate, save_csv, get_editable_columns, add_row, remove_row
-from ai_sync import call_llm_stub, log_call
+from ai_sync import call_llm_stub, call_n8n_webhook, log_call, N8N_WEBHOOK_URL
 
 
 st.set_page_config(page_title="LLM CSV Editor", layout="wide")
@@ -59,6 +59,15 @@ if st.sidebar.button("🔄 Reset to data.csv"):
 
 
 
+
+
+# --- n8n Configuration ---
+st.sidebar.divider()
+st.sidebar.header("🔌 n8n Configuration")
+use_n8n = st.sidebar.checkbox("Use Real Agent (n8n)", value=False)
+# n8n_webhook_url is now hardcoded in ai_sync.py
+n8n_webhook_url = N8N_WEBHOOK_URL
+n8n_auth_token = st.sidebar.text_input("Auth Token (Optional)", type="password", key="n8n_auth_token")
 
 
 # --- Display Current Data ---
@@ -131,13 +140,40 @@ if not df.empty:
 			
 			if st.button("🤖 Generate AI Answer"):
 				row_data = st.session_state.df.iloc[gen_row_idx].to_dict()
-				response = call_llm_stub(row_data)
+				
+				response_text = ""
+				if use_n8n:
+					if not n8n_webhook_url:
+						st.error("Please provide a Webhook URL in the sidebar.")
+					else:
+						with st.spinner("Calling n8n webhook..."):
+							result = call_n8n_webhook(row_data, n8n_webhook_url, n8n_auth_token)
+						
+						# Handle result
+						if result.get("ai_answer"):
+							response_text = result["ai_answer"]
+							st.session_state.df.at[gen_row_idx, "ai_answer"] = response_text
+						else:
+							response_text = f"Error: {result.get('error', 'Unknown error')}"
+							st.session_state.df.at[gen_row_idx, "ai_answer"] = "" # or leave empty?
+							st.session_state.df.at[gen_row_idx, "last_error"] = response_text
 
-				# Update ai_answer in the DataFrame
-				st.session_state.df.at[gen_row_idx, "ai_answer"] = response
+						# Update metrics
+						st.session_state.df.at[gen_row_idx, "latency_ms"] = result.get("latency_ms", 0)
+						st.session_state.df.at[gen_row_idx, "prompt_tokens"] = result.get("prompt_tokens", 0)
+						st.session_state.df.at[gen_row_idx, "completion_tokens"] = result.get("completion_tokens", 0)
+						st.session_state.df.at[gen_row_idx, "total_tokens"] = result.get("total_tokens", 0)
+						st.session_state.df.at[gen_row_idx, "provider"] = result.get("provider", "n8n")
+				else:
+					# Stub mode
+					response_text = call_llm_stub(row_data)
+					st.session_state.df.at[gen_row_idx, "ai_answer"] = response_text
+					st.session_state.df.at[gen_row_idx, "provider"] = "stub"
+					st.session_state.df.at[gen_row_idx, "latency_ms"] = 0
 
-				# Log the call (generate action)
-				log_call(row_data, response, "logs.csv", action="generate")
+				# Log the call (generate action) - we log the text response
+				# If we want to log metrics, we might need to extend log_call or put them in 'response' text
+				log_call(row_data, response_text, "logs.csv", action="generate")
 
 				st.success("✓ AI response generated!")
 
@@ -165,6 +201,62 @@ if not df.empty:
 
 				st.rerun()
 	
+				st.rerun()
+	
+	# --- Generate ALL Section ---
+	if len(df) > 0:
+		st.write("---")
+		if st.button("🚀 Generate ALL (Process all rows)", type="primary"):
+			progress_bar = st.progress(0)
+			status_text = st.empty()
+			
+			total_rows = len(df)
+			for i in range(total_rows):
+				status_text.text(f"Processing row {i+1}/{total_rows}...")
+				
+				row_data = st.session_state.df.iloc[i].to_dict()
+				
+				# --- GENERATION LOGIC ---
+				response_text = ""
+				if use_n8n:
+					if not n8n_webhook_url:
+						st.error("Please provide a Webhook URL in the sidebar.")
+						break # Stop processing
+					else:
+						# No spinner here to avoid flickering, just progress bar
+						result = call_n8n_webhook(row_data, n8n_webhook_url, n8n_auth_token)
+						
+						if result.get("ai_answer"):
+							response_text = result["ai_answer"]
+							st.session_state.df.at[i, "ai_answer"] = response_text
+						else:
+							response_text = f"Error: {result.get('error', 'Unknown error')}"
+							st.session_state.df.at[i, "ai_answer"] = ""
+							st.session_state.df.at[i, "last_error"] = response_text
+
+						# Update metrics
+						st.session_state.df.at[i, "latency_ms"] = result.get("latency_ms", 0)
+						st.session_state.df.at[i, "prompt_tokens"] = result.get("prompt_tokens", 0)
+						st.session_state.df.at[i, "completion_tokens"] = result.get("completion_tokens", 0)
+						st.session_state.df.at[i, "total_tokens"] = result.get("total_tokens", 0)
+						st.session_state.df.at[i, "provider"] = result.get("provider", "n8n")
+				else:
+					# Stub mode
+					response_text = call_llm_stub(row_data)
+					st.session_state.df.at[i, "ai_answer"] = response_text
+					st.session_state.df.at[i, "provider"] = "stub"
+					st.session_state.df.at[i, "latency_ms"] = 0
+
+				# Log
+				log_call(row_data, response_text, "logs.csv", action="generate_bulk")
+				# --- END LOGIC ---
+				
+				progress_bar.progress((i + 1) / total_rows)
+			
+			status_text.text("Done!")
+			st.success("✓ Batch processing completed!")
+			st.rerun()
+
 	# --- Display Errors (if any) ---
 	if st.session_state.errors:
 		with st.expander("⚠️ Validation Errors"):

@@ -60,3 +60,17 @@ Temperature: 0.7
 System Prompt: You are a helpful assistant
 User Prompt: Hello
 "
+2026-02-14T19:09:46.233390,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,"[STUB RESPONSE]
+    Time Generated (Israel): 2026-02-14T19:09:46.224358+02:00
+    Model: gpt-4
+    Temperature: 0.7
+    System Prompt: You are a helpful assistant
+    User Prompt: Hello
+    "
+2026-02-14T19:09:46.265351,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,"[STUB RESPONSE]
+    Time Generated (Israel): 2026-02-14T19:09:46.242111+02:00
+    Model: claude-3
+    Temperature: 0.5
+    System Prompt: You are an AI assistant
+    User Prompt: What is AI?
+    "
