@@ -28,17 +28,19 @@ def call_llm_stub(row: Dict[str, Any]) -> str:
     """
 
 
-def call_n8n_webhook(row: Dict[str, Any], webhook_url: str, auth_token: Optional[str] = None) -> Dict[str, Any]:
+def call_n8n_webhook(row: Dict[str, Any], webhook_url: str, auth_token: Optional[str] = None, session_id: str = "default-session") -> Dict[str, Any]:
     """Call n8n webhook and return structured response with usage metrics."""
     # Prepare payload matching the API contract
     payload = {
         "index": row.get("index"),
         "model": row.get("model"),
         "temperature": row.get("temperature"),
-        # context_window is usually config, not sent to valid openai params, but sending it anyway
+        "context_window": row.get("context_window"),
         "system_prompt": row.get("system_prompt"),
         "user_prompt": row.get("user_prompt"),
         "tools": row.get("tools"),
+        # n8n Chat Trigger / Memory often requires sessionId
+        "sessionId": session_id,
         "meta": {
             "source": "streamlit-debug-app",
             "timestamp": datetime.now().isoformat()

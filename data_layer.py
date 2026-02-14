@@ -38,6 +38,8 @@ def get_editable_columns(df: pd.DataFrame) -> List[str]:
 def add_row(df: pd.DataFrame) -> pd.DataFrame:
     """Add a new empty row to the dataframe."""
     new_row = {col: "" for col in df.columns}
+    if "index" in df.columns:
+        new_row["index"] = f"llm_{len(df)+1:03d}"
     new_df = pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
     return new_df
 
@@ -46,6 +48,7 @@ def remove_row(df: pd.DataFrame, row_idx: int) -> pd.DataFrame:
     """Remove a row from the dataframe and reset indices."""
     df = df.drop(row_idx).reset_index(drop=True)
     # Update the 'index' column to match the new row positions if it exists
+    # Note: This resets IDs to 0, 1, 2... if called. Keeping as is per existing logic but careful.
     if "index" in df.columns:
         df["index"] = df.index.astype(str)
     return df
@@ -66,8 +69,9 @@ def ensure_schema(df: pd.DataFrame) -> pd.DataFrame:
         if col not in df.columns:
             df[col] = ""
 
-    # re-order columns to default order
-    df = df[DEFAULT_COLUMNS]
+    # Preserve custom columns and re-order default ones first
+    custom_cols = [col for col in df.columns if col not in DEFAULT_COLUMNS]
+    df = df[DEFAULT_COLUMNS + custom_cols]
 
     # Try to coerce types for some columns
     if "temperature" in df.columns:
