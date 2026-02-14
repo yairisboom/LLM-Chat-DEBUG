@@ -1,81 +1,52 @@
-# LLM-Chat-DEBUG — Python Dev Environment
+# LLM-Chat-DEBUG
 
-זה סטאפ בסיסי כדי להתחיל לפתח את ה-MVP בפייתון.
+אפליקציית Streamlit לעריכת קובץ CSV של פרומפטים/פרמטרים ל‑LLM, הרצת Generate דרך Webhook (n8n), ושמירת לוגים.
 
-## איפה כותבים את הקוד?
+## מה האפליקציה עושה
 
-הקוד נכתב **בקבצים של הפרויקט בתיקייה הזו** (`/workspace/LLM-Chat-DEBUG`).
+- טעינת `data.csv` והצגה בטבלה.
+- עריכה מבוקרת של השדות המותרים.
+- ולידציה לפני שמירה (`index`, `temperature`, `context_window`).
+- יצירת תשובת AI לשורה בודדת או לכל השורות.
+- שמירת היסטוריית קריאות ל‑`logs.csv`.
 
-הדרך המומלצת:
+## מבנה קבצים
 
-1. פותחים עורך קוד (למשל VS Code/PyCharm) על התיקייה של הפרויקט.
-2. יוצרים/עורכים קבצים כמו:
-   - `app.py`
-   - `data_layer.py`
-   - `ai_sync.py`
-3. מריצים את הקוד מהטרמינל בתוך אותה תיקייה.
+- `app.py` — ממשק Streamlit הראשי.
+- `data_layer.py` — טעינה, סכימה, ולידציה, שמירה, פעולות שורות.
+- `ai_sync.py` — קריאה ל‑Webhook + ניהול תגובה + לוגים.
+- `data.csv` — מקור הנתונים.
+- `logs.csv` — לוג קריאות Generate/Save.
+- `requirements.txt` — תלויות Python.
 
-אפשר גם לכתוב לי כאן בצ׳אט מה ליצור, ואני אבנה עבורך את הקבצים ישירות בפרויקט.
-
-## איפה רואים את ה-Roadmap?
-
-ה-Roadmap שלך נמצא בקובץ:
-
-- `ROADMAP_CHECKLIST.md`
-
-זה הקובץ הראשי שממנו עובדים. הוא מחולק ל-Epics ו-Tasks עם checkbox.
-
-## איך לדעת מה לכתוב עכשיו (בדיוק)
-
-תעבוד לפי הסדר הבא:
-
-1. פתח `ROADMAP_CHECKLIST.md`.
-2. קח רק את **Milestone A** (Epics 1–2).
-3. כתוב רק את הקבצים הבאים בשלב ראשון:
-   - `data_layer.py` (Load / Ensure Schema / Validate / Save)
-4. רק אחרי שזה עובד — עבור ל-`app.py` (UI בסיסי).
-5. בסוף הוסף `ai_sync.py` (Generate stub).
-
-אם נתקעת — תשלח לי איזה Task אתה עושה כרגע (למשל: "Epic 2 / Task 2.3"),
-ואני אגיד לך בדיוק מה לכתוב באותו רגע.
-
-## מה יש כאן
-
-- `setup_env.sh` — סקריפט אוטומטי ליצירת סביבת פיתוח
-- `requirements.txt` — תלויות ראשוניות (`pandas`, `streamlit`)
-- `app.py` — אפליקציית Streamlit מינימלית לבדיקת תקינות הסביבה
-- `START_HERE_PYTHON.md` — מסמך התחלה למתחילים
-- `ROADMAP_CHECKLIST.md` — תוכנית העבודה המלאה
-
-## איך מתחילים
+## התקנה מהירה
 
 ```bash
-bash setup_env.sh
+python3 -m venv .venv
 source .venv/bin/activate
+pip install -r requirements.txt
 streamlit run app.py
 ```
 
-אם הכל תקין, יופיע מסך "Python environment is ready".
+## הגדרת Webhook
 
-## שלב הבא מומלץ
+כתובת ה‑Webhook מוגדרת בקובץ `ai_sync.py` דרך הקבוע:
 
-ליצור את הקבצים:
+```python
+N8N_WEBHOOK_URL = "..."
+```
 
-- `data_layer.py`
-- `ai_sync.py`
+אם רוצים להעביר את הפרויקט לגיטהאב (ולשתף קישור), מומלץ להוציא מפתחות/כתובות רגישות למשתני סביבה.
 
-ואז לממש לפי הסדר:
+## זרימת עבודה מומלצת
 
-1. Load CSV
-2. Ensure schema
-3. Validate
-4. Save
-5. UI editing + Generate stub
+1. לעדכן/להעלות `data.csv`.
+2. לבצע Edit על שורות רלוונטיות.
+3. ללחוץ `Validate Data`.
+4. להפעיל `Generate` או `Generate ALL`.
+5. לשמור עם `Save CSV`.
 
-## רוצה להבין את המושגים לפני כתיבת קוד?
+## הערות
 
-פתח את הקובץ:
-
-- `PROJECT_GLOSSARY_HE.md`
-
-שם יש הסבר קצר וברור על: `index`, `model`, `temperature`, `context_window`, `system_prompt`, `user_prompt`, `tools`, `ai_answer`.
+- האפליקציה מיועדת לדיבוג ו-MVP, לא לפרודקשן.
+- מומלץ להוסיף `.gitignore` ולוודא שקבצי סביבה (`.venv`, secrets) לא נכנסים לריפו.
