@@ -1,38 +1,44 @@
-# START HERE (Python)
+# Setup Environment Requirements (Python)
 
-מסמך קצר להתחלה מהירה לפני העלאה ל-GitHub.
+מסמך מעודכן להקמה והרצה של הפרויקט **LLM-Chat-DEBUG**.
 
-## 1) דרישות
+## דרישות מערכת
 
-- Python 3.10+
-- pip
+- Python `3.10` ומעלה.
+- `pip` עדכני.
+- מערכת macOS / Linux (ב-Windows מומלץ להריץ דרך WSL).
 
-## 2) הרצה מקומית
+## התקנה מהירה
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
+
+## הרצה מקומית
+
+```bash
+source .venv/bin/activate
 streamlit run app.py
 ```
 
-## 3) בדיקה בסיסית
+## בדיקת תקינות בסיסית
 
-- האפליקציה נפתחת בדפדפן.
-- נטען `data.csv`.
-- אפשר לערוך שורה ולשמור.
-- נוצר/מתעדכן `logs.csv` אחרי Generate.
+1. האפליקציה נפתחת בדפדפן ללא שגיאה.
+2. נטען הקובץ `data.csv`.
+3. אפשר לערוך שורה ולבצע `Save CSV`.
+4. פעולה של `Generate` מעדכנת את עמודת `ai_answer`.
 
-## 4) לפני שמעלים ל-GitHub
+## תלויות מרכזיות
 
-- לבדוק שאין secrets בקבצים.
-- לוודא ש-`N8N_WEBHOOK_URL` תקין או מוחלף למשתנה סביבה.
-- להוסיף `.gitignore` אם חסר.
+- `streamlit` — ממשק משתמש.
+- `pandas` — טעינה/שמירה/ולידציה של CSV.
+- `requests` — קריאות Webhook ל־n8n.
 
-## 5) פקודות Git מהירות
+## לפני העלאה ל־GitHub
 
-```bash
-git add .
-git commit -m "docs: refresh project README and quick start"
-git push
-```
+- לוודא שאין Secrets בקוד (לדוגמה `N8N_WEBHOOK_URL` קשיח).
+- להעדיף שימוש במשתני סביבה לקונפיגורציה רגישה.
+- לוודא שקבצי סביבת פיתוח (`.venv`) לא נכללים ב־commit.
