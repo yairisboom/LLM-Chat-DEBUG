@@ -11,7 +11,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 # --- CONFIGURATION ---
-N8N_WEBHOOK_URL = "https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e"
+N8N_WEBHOOK_URL = "https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e"
 
 
 def call_llm_stub(row: Dict[str, Any]) -> str:

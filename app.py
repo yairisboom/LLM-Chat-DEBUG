@@ -76,10 +76,26 @@ if not df.empty:
     
 	# Create two columns for display and editing
 	col1, col2 = st.columns([3, 1])
+
+    # Calculate average latency for rows where latency > 0
+	avg_latency = 0
+	if "latency_ms" in df.columns:
+		valid_latencies = df[df["latency_ms"] > 0]["latency_ms"]
+		if not valid_latencies.empty:
+			avg_latency = valid_latencies.mean()
+	
+	st.caption(f"⏱️ **Average Response Time:** {avg_latency:.0f} ms")
     
 	with col1:
 		# Display table (read-only view first)
-		st.dataframe(df, use_container_width=True)
+		# Display table (read-only view first)
+		st.dataframe(
+            df, 
+            use_container_width=True,
+            column_config={
+                "ai_answer": st.column_config.TextColumn("AI Answer", width="large")
+            }
+        )
     
 	with col2:
 		st.write("**Actions**")
@@ -248,7 +264,7 @@ if not df.empty:
 				log_call(row_data, response_text, "logs.csv", action="generate_bulk")
 				# --- END LOGIC ---
 				
-				time.sleep(1) # Pulse delay
+				time.sleep(0.1) # Pulse delay
 				progress_bar.progress((i + 1) / total_rows)
 			
 			status_text.text("Done!")

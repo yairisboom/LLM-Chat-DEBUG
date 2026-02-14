@@ -94,3 +94,60 @@ User Prompt: Hello
 2026-02-14T22:52:31.552260,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
 2026-02-14T22:53:41.623425,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: Unknown error
 2026-02-14T22:53:43.906406,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:11:52.333798,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: Unknown error
+2026-02-14T23:11:54.995612,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:19:31.228151,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: Unknown error
+2026-02-14T23:19:35.132522,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:23:49.454893,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:24:25.969330,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:25:18.512034,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: Unknown error
+2026-02-14T23:45:10.270531,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 500 Server Error: Internal Server Error for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:45:21.597144,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:46:03.630571,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 500 Server Error: Internal Server Error for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:46:27.273088,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: 500 Server Error: Internal Server Error for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:46:28.909305,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:48:49.426587,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: 500 Server Error: Internal Server Error for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:48:50.667926,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:54:59.809783,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Hello! How can I help you today?
+2026-02-14T23:55:02.814614,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:55:49.918124,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-14T23:56:06.045950,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,"Hi there — how can I help you today? (I can answer questions, help write or edit text, brainstorm, summarize, plan, or anything else.)"
+2026-02-15T00:07:45.406829,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,"Hello! How can I help you today? (I can answer questions, help write or edit text, brainstorm, plan, summarize, or anything else.)"
+2026-02-15T00:07:46.608144,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:08:49.813565,llm_001,generate_bulk,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:08:51.080970,llm_002,generate_bulk,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:08:57.920604,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook-test/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:13:20.722836,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,"Short answer
+AI (artificial intelligence) is the design and use of computer systems that perform tasks that normally require human intelligence — for example understanding language, recognizing images, making decisions, or learning from experience.
+
+A bit more detail (key points)
+- Field vs system: AI is both an academic/engineering field and the software/systems built from its methods.  
+- Types by capability:
+  - Narrow AI (ANI): systems specialized for one task (e.g., speech recognition, chess, recommendation engines).  
+  - General AI (AGI — hypothetical): a system with broad human-like intelligence across many domains.  
+  - Superintelligence (speculative): intelligence far beyond humans.
+- Main technical approaches:
+  - Symbolic / rule-based AI: hand-coded logic and rules.
+  - Machine learning (ML): systems learn patterns from data. Includes supervised, unsupervised, and reinforcement learning.
+  - Deep learning: ML with large neural networks especially effective for images, audio, and language.
+  - Hybrid approaches: combine learning with reasoning, search, or knowledge bases.
+- Typical capabilities: perception (vision, audio), natural language processing, prediction, planning and control, pattern recognition.
+- Common applications: search and recommendation, virtual assistants and chatbots, image/video analysis, medical diagnosis support, autonomous vehicles, fraud detection, industrial automation.
+- Limitations and risks:
+  - Bias and unfairness if training data are biased.
+  - Poor generalization outside training conditions.
+  - Lack of full transparency/explainability for some models.
+  - Privacy, security, economic and societal impacts.
+- Important ethical concerns: fairness, transparency, accountability, privacy, and safety.
+
+Want to dive deeper?
+Tell me which part interests you — history, how neural networks work, practical examples, learning resources, or implications for work and society — and I’ll expand."
+2026-02-15T00:14:03.505943,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:14:20.646923,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:15:31.839722,llm_002,generate,claude-3,0.5,You are an AI assistant,What is AI?,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:16:54.549362,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:18:01.497490,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:18:16.657006,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:19:37.382896,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:19:42.137156,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e
+2026-02-15T00:19:57.511397,llm_001,generate,gpt-4,0.7,You are a helpful assistant,Hello,Error: 404 Client Error: Not Found for url: https://yairboom12.app.n8n.cloud/webhook/588b0bef-3dd9-4370-a01f-fbe123db0c1e

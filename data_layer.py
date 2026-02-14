@@ -13,13 +13,13 @@ DEFAULT_COLUMNS = [
     "system_prompt",
     "user_prompt",
     "tools",
-    "ai_answer",
     "latency_ms",
     "prompt_tokens",
     "completion_tokens",
     "total_tokens",
     "provider",
     "last_error",
+    "ai_answer",
 ]
 
 EDITABLE_COLUMNS = ["model", "temperature", "context_window", "system_prompt", "user_prompt", "tools"]
