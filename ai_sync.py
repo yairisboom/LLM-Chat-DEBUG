@@ -92,7 +92,7 @@ def call_n8n_webhook(row: Dict[str, Any], webhook_url: str, auth_token: Optional
         "completion_tokens": usage.get("completion_tokens"),
         "total_tokens": usage.get("total_tokens"),
         "provider": result.get("provider", "n8n"),
-        "last_error": result.get("error", {}).get("message") if "error" in result else None
+        "last_error": (result["error"].get("message") if isinstance(result["error"], dict) else str(result["error"])) if "error" in result else None
     }
 
 

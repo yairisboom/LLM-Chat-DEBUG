@@ -47,10 +47,6 @@ def add_row(df: pd.DataFrame) -> pd.DataFrame:
 def remove_row(df: pd.DataFrame, row_idx: int) -> pd.DataFrame:
     """Remove a row from the dataframe and reset indices."""
     df = df.drop(row_idx).reset_index(drop=True)
-    # Update the 'index' column to match the new row positions if it exists
-    # Note: This resets IDs to 0, 1, 2... if called. Keeping as is per existing logic but careful.
-    if "index" in df.columns:
-        df["index"] = df.index.astype(str)
     return df
 
 
