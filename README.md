@@ -1,53 +1,38 @@
-# LLM-Chat-DEBUG — Python Dev Environment
+# LLM-Chat-DEBUG
 
-זה סטאפ בסיסי כדי להתחיל לפתח את ה-MVP בפייתון.
+אפליקציית Streamlit לעריכה וניהול של `data.csv`, הרצת Generate דרך Webhook ל־n8n, ושמירת לוגים ב־`logs.csv`.
 
-## איפה כותבים את הקוד?
+## מה קיים כרגע בפרויקט
 
-הקוד נכתב **בקבצים של הפרויקט בתיקייה הזו** (`/workspace/LLM-Chat-DEBUG`).
+- טעינת CSV והשלמת סכמה אוטומטית.
+- עריכה מבוקרת של שורות מתוך UI.
+- ולידציה לפני שמירה (`index`, `temperature`, `context_window`).
+- Generate לשורה בודדת ולכל השורות.
+- כתיבת לוגים לפעולות משמעותיות.
+- שמירת מדדי ריצה (`latency_ms`, `tokens`, `provider`, `last_error`).
 
-הדרך המומלצת:
+## מבנה קבצים
 
-1. פותחים עורך קוד (למשל VS Code/PyCharm) על התיקייה של הפרויקט.
-2. יוצרים/עורכים קבצים כמו:
-   - `app.py`
-   - `data_layer.py`
-   - `ai_sync.py`
-3. מריצים את הקוד מהטרמינל בתוך אותה תיקייה.
+- `app.py` — ממשק Streamlit הראשי.
+- `data_layer.py` — סכימה, טעינה/שמירה, ולידציה, פעולות שורות.
+- `ai_sync.py` — אינטגרציית Webhook + ניהול תגובה + לוגים.
+- `START_HERE_PYTHON.md` — דרישות סביבת עבודה והקמה.
+- `ROADMAP_CHECKLIST.md` — צ'קליסט מצב עדכני.
+- `PROJECT_GLOSSARY_HE.md` — מילון מושגים מעודכן.
 
-אפשר גם לכתוב לי כאן בצ׳אט מה ליצור, ואני אבנה עבורך את הקבצים ישירות בפרויקט.
+## Setup מהיר
 
-## איפה רואים את ה-Roadmap?
+אפשרות 1 — ידנית:
 
-ה-Roadmap שלך נמצא בקובץ:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-- `ROADMAP_CHECKLIST.md`
-
-זה הקובץ הראשי שממנו עובדים. הוא מחולק ל-Epics ו-Tasks עם checkbox.
-
-## איך לדעת מה לכתוב עכשיו (בדיוק)
-
-תעבוד לפי הסדר הבא:
-
-1. פתח `ROADMAP_CHECKLIST.md`.
-2. קח רק את **Milestone A** (Epics 1–2).
-3. כתוב רק את הקבצים הבאים בשלב ראשון:
-   - `data_layer.py` (Load / Ensure Schema / Validate / Save)
-4. רק אחרי שזה עובד — עבור ל-`app.py` (UI בסיסי).
-5. בסוף הוסף `ai_sync.py` (Generate stub).
-
-אם נתקעת — תשלח לי איזה Task אתה עושה כרגע (למשל: "Epic 2 / Task 2.3"),
-ואני אגיד לך בדיוק מה לכתוב באותו רגע.
-
-## מה יש כאן
-
-- `setup_env.sh` — סקריפט אוטומטי ליצירת סביבת פיתוח
-- `requirements.txt` — תלויות ראשוניות (`pandas`, `streamlit`)
-- `app.py` — אפליקציית Streamlit מינימלית לבדיקת תקינות הסביבה
-- `START_HERE_PYTHON.md` — מסמך התחלה למתחילים
-- `ROADMAP_CHECKLIST.md` — תוכנית העבודה המלאה
-
-## איך מתחילים
+אפשרות 2 — עם סקריפט:
 
 ```bash
 bash setup_env.sh
@@ -55,27 +40,13 @@ source .venv/bin/activate
 streamlit run app.py
 ```
 
-אם הכל תקין, יופיע מסך "Python environment is ready".
+## קונפיגורציית Webhook
 
-## שלב הבא מומלץ
+כיום `N8N_WEBHOOK_URL` מוגדר בקוד בתוך `ai_sync.py`.
+מומלץ להעביר אותו למשתנה סביבה לפני שימוש מחוץ לפיתוח מקומי.
 
-ליצור את הקבצים:
+## מסמכים מומלצים לקריאה
 
-- `data_layer.py`
-- `ai_sync.py`
-
-ואז לממש לפי הסדר:
-
-1. Load CSV
-2. Ensure schema
-3. Validate
-4. Save
-5. UI editing + Generate stub
-
-## רוצה להבין את המושגים לפני כתיבת קוד?
-
-פתח את הקובץ:
-
-- `PROJECT_GLOSSARY_HE.md`
-
-שם יש הסבר קצר וברור על: `index`, `model`, `temperature`, `context_window`, `system_prompt`, `user_prompt`, `tools`, `ai_answer`.
+1. `START_HERE_PYTHON.md`
+2. `ROADMAP_CHECKLIST.md`
+3. `PROJECT_GLOSSARY_HE.md`
